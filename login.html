@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login - Atlas Mentor{% endblock %}
+{% block body %}
+  <section class="auth">
+    <div class="auth-card">
+      <h1>Welcome back</h1>
+      <p>Log in to save your learning history.</p>
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash">{{ messages[0] }}</div>
+        {% endif %}
+      {% endwith %}
+      <form method="post" action="{{ url_for('auth.login') }}">
+        <label>Email</label>
+        <input type="email" name="email" required />
+        <label>Password</label>
+        <input type="password" name="password" required />
+        <button class="primary" type="submit">Login</button>
+      </form>
+      <p class="auth-footer">
+        New here? <a href="{{ url_for('auth.signup') }}">Create an account</a>
+      </p>
+    </div>
+  </section>
+{% endblock %}

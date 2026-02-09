@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}Atlas Mentor - Adaptive AI Learning Studio{% endblock %}
+{% block body %}
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">
+          <span class="logo">Atlas Mentor</span>
+          <span class="tag">Adaptive ML Studio</span>
+        </div>
+        <div class="nav-actions">
+          <button class="ghost" data-scroll="#studio">Enter Studio</button>
+          <button class="primary" data-scroll="#interview">Interview Mode</button>
+          {% if current_user.is_authenticated %}
+            <a class="ghost-link" href="{{ url_for('auth.logout') }}">Logout</a>
+          {% else %}
+            <a class="ghost-link" href="{{ url_for('auth.login') }}">Login</a>
+            <a class="primary-link" href="{{ url_for('auth.signup') }}">Sign Up</a>
+          {% endif %}
+        </div>
+      </nav>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">AI Learning Assistant for Machine Learning</p>
+          <h1>Learn ML with an adaptive mentor that reacts to your understanding.</h1>
+          <p class="subhead">
+            Atlas Mentor is not just a chatbot. It adapts the depth of explanations, checks for confusion, and drills you with interview questions that mirror real ML hiring screens.
+          </p>
+          <div class="hero-actions">
+            <button class="primary" data-scroll="#studio">Start Learning</button>
+            <button class="ghost" data-scroll="#difference">Why It’s Different</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-stat">
+            <span>Adaptive</span>
+            <p>Explanations tuned to your level.</p>
+          </div>
+          <div class="hero-stat">
+            <span>Confusion Check</span>
+            <p>Detects misunderstandings and simplifies fast.</p>
+          </div>
+          <div class="hero-stat">
+            <span>Interview Mode</span>
+            <p>Instant ML drill and feedback loop.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="difference" class="panel highlight">
+        <div class="panel-header">
+          <h2>Why this is different from ChatGPT or other AI tools</h2>
+          <p>We designed a guided learning workflow, not a blank chat box.</p>
+        </div>
+        <div class="pill-grid">
+          <div class="pill">
+            <h3>Adaptive Learning Engine</h3>
+            <p>Every explanation is shaped by your level and learning intent.</p>
+          </div>
+          <div class="pill">
+            <h3>Confusion Detection Loop</h3>
+            <p>Summarize what you learned. If key signals are missing, the assistant simplifies and refocuses.</p>
+          </div>
+          <div class="pill">
+            <h3>Interview-Grade Practice</h3>
+            <p>Get questions, respond, and receive scoring against core ML concepts.</p>
+          </div>
+          <div class="pill">
+            <h3>Product Flow, Not Just Prompts</h3>
+            <p>Structured inputs, generated checkpoints, and clear next steps.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="studio" class="panel">
+        <div class="panel-header">
+          <h2>Adaptive Learning Studio</h2>
+          <p>Pick a topic, choose depth, and let the engine shape the lesson.</p>
+        </div>
+        <div class="panel-body split">
+          <div class="card">
+            <div class="form-group">
+              <label for="topic">Topic</label>
+              <input id="topic" type="text" placeholder="e.g., Gradient Descent" />
+            </div>
+            <div class="form-group">
+              <label for="level">Level</label>
+              <select id="level">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <button id="explain-btn" class="primary">Generate Adaptive Explanation</button>
+            <div class="output" id="explanation-output">
+              <p class="placeholder">Your explanation will appear here.</p>
+            </div>
+            <div class="pill-list" id="key-points"></div>
+            <div class="audio-actions">
+              <button class="ghost" id="save-lesson">Save Lesson</button>
+            </div>
+            <div class="output" id="save-output">
+              <p class="placeholder">Saved lessons appear in your account.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Confusion Detection</h3>
+            <p>Summarize what you learned. If key concepts are missing, you’ll get a simplified version.</p>
+            <textarea id="summary" rows="5" placeholder="Summarize the concept in your own words..."></textarea>
+            <button id="summary-btn" class="ghost">Check My Understanding</button>
+            <div class="output" id="summary-output">
+              <p class="placeholder">Feedback will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="code" class="panel">
+        <div class="panel-header">
+          <h2>Code Generation Studio</h2>
+          <p>Generate starter code with structured scaffolding.</p>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label for="prompt">Problem</label>
+            <input id="prompt" type="text" placeholder="e.g., build a k-means clustering function" />
+          </div>
+          <div class="form-group">
+            <label for="language">Language</label>
+            <select id="language">
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="java">Java</option>
+              <option value="c++">C++</option>
+            </select>
+          </div>
+          <button id="code-btn" class="primary">Generate Code</button>
+          <pre class="code-block" id="code-output">// Generated code will appear here.</pre>
+          <div class="audio-actions">
+            <button class="ghost" id="copy-code">Copy Code</button>
+            <button class="ghost" id="speak-code">Speak Code</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="interview" class="panel highlight">
+        <div class="panel-header">
+          <h2>Interview Mode</h2>
+          <p>Practice real ML questions and receive instant evaluation.</p>
+        </div>
+        <div class="panel-body split">
+          <div class="card">
+            <div class="form-group">
+              <label for="difficulty">Difficulty</label>
+              <select id="difficulty">
+                <option value="">Any</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <button id="question-btn" class="primary">Get Question</button>
+            <div class="output" id="question-output">
+              <p class="placeholder">Question will appear here.</p>
+            </div>
+          </div>
+          <div class="card">
+            <label for="answer">Your Answer</label>
+            <textarea id="answer" rows="6" placeholder="Type your response..."></textarea>
+            <button id="evaluate-btn" class="ghost">Evaluate Answer</button>
+            <div class="output" id="evaluation-output">
+              <p class="placeholder">Evaluation will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="audio" class="panel">
+        <div class="panel-header">
+          <h2>Audio Features</h2>
+          <p>Use your voice to set the topic or prompt.</p>
+        </div>
+        <div class="panel-body">
+          <div class="voice-grid">
+            <div class="voice-card">
+              <h3>Voice Input</h3>
+              <p>Dictate a topic or problem to fill the fields automatically.</p>
+              <button class="primary" id="voice-topic">Dictate Topic</button>
+              <button class="primary" id="voice-prompt">Dictate Problem</button>
+              <p class="hint" id="voice-status">Microphone idle.</p>
+            </div>
+            <div class="voice-card">
+              <h3>Speech Output</h3>
+              <p>Read the latest explanation or code aloud.</p>
+              <button class="ghost" id="speak-latest">Speak Latest Output</button>
+              <p class="hint" id="speech-status">Speech synthesis ready.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Atlas Mentor is deployment-ready for Render, Railway, or any cloud platform.</p>
+    </footer>
+{% endblock %}
